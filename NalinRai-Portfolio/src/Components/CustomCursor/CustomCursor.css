@@ -1,0 +1,23 @@
+.custom-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent-1, #0ea5a4);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 2000;
+  transition: background 180ms ease, transform 120ms ease, width 120ms ease, height 120ms ease;
+  mix-blend-mode: normal;
+}
+
+.custom-cursor.hover {
+  background: var(--cursor-alt, #ef6c4b);
+  transform: translate(-50%, -50%) scale(1.6);
+}
+
+@media (max-width: 840px) {
+  .custom-cursor { display: none }
+}

@@ -1,0 +1,107 @@
+:root{
+	--nav-bg: #f5f4ef;
+	--nav-text: #0f172a;
+	--accent: #0ea5a4;
+}
+
+.nav-header{
+	width:100%;
+	border-bottom:1px solid rgba(15,23,42,0.08);
+	background:var(--nav-bg);
+}
+
+.nav-container{
+	max-width:1100px;
+	margin:0 auto;
+	padding:0.75rem 1rem;
+	display:flex;
+	align-items:center;
+	justify-content:space-between;
+	gap:1rem;
+}
+
+.nav-brand{
+	font-weight:700;
+	color:var(--nav-text);
+	text-decoration:none;
+	font-size:1.125rem;
+	font-family: var(--ff-body);
+}
+
+.nav-links{
+	display:flex;
+	gap:1rem;
+	align-items:center;
+}
+
+.nav-links a{
+	color:var(--nav-text);
+	text-decoration:none;
+	padding:0.5rem 0.6rem;
+	border-radius:6px;
+	font-family: var(--ff-body);
+	font-weight:500;
+	transition: background 220ms ease, transform 220ms ease, color 220ms ease;
+}
+
+.nav-links a:hover{
+	background:rgba(14,165,164,0.1);
+	transform: translateY(-1px);
+	color: #0b1125;
+}
+
+.nav-links .cta{
+	background:var(--accent);
+	color:white;
+	transition: transform 200ms ease, box-shadow 200ms ease, background 200ms ease;
+}
+
+.nav-links .cta:hover {
+	transform: translateY(-1px);
+	box-shadow: 0 12px 24px rgba(14,165,164,0.18);
+	background: linear-gradient(135deg, rgba(14,165,164,0.96), rgba(245,158,11,0.95));
+}
+
+.nav-toggle{
+	display:none;
+	background:transparent;
+	border:0;
+	padding:6px;
+	cursor:pointer;
+}
+
+.nav-toggle .bar{
+	display:block;
+	width:22px;
+	height:2px;
+	background:var(--nav-text);
+	margin:4px 0;
+	transition:transform .2s ease, opacity .2s ease;
+}
+
+@media (max-width:768px){
+	.nav-toggle{display:block}
+	.nav-links{
+		position: absolute;
+		top:64px;
+		right:1rem;
+		background:var(--nav-bg);
+		box-shadow:0 8px 24px rgba(2,6,23,0.08);
+		flex-direction:column;
+		align-items:flex-start;
+		padding:0.5rem;
+		border-radius:8px;
+		display:none;
+		min-width:180px;
+	}
+	.nav-links.open{display:flex}
+
+	.nav-toggle.open .bar:nth-child(1){transform:translateY(6px) rotate(45deg)}
+	.nav-toggle.open .bar:nth-child(2){opacity:0}
+	.nav-toggle.open .bar:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+}
+
+@media (min-width:769px){
+	.nav-links{display:flex}
+}
+

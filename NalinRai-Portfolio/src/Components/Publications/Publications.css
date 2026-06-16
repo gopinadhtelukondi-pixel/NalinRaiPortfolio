@@ -1,0 +1,116 @@
+.publications-section {
+  padding: 4rem 1rem;
+  background: #f5f4ef;
+  color: #0f172a;
+}
+
+.publications-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.section-label {
+  text-transform: uppercase;
+  color: #0ea5a4;
+  letter-spacing: 0.12em;
+  font-size: 0.8rem;
+  margin-bottom: 0.8rem;
+}
+
+.publications-inner h2 {
+  margin: 0 0 0.75rem 0;
+  font-size: 2rem;
+}
+
+.publications-intro {
+  margin: 0 0 2rem 0;
+  color: #475569;
+  line-height: 1.7;
+}
+
+.publication-group,
+.publication-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.publication-group {
+  margin-bottom: 2rem;
+}
+
+.publication-card {
+  background: #fff8ef;
+  border-radius: 18px;
+  padding: 1.75rem;
+  box-shadow: 0 16px 32px rgba(15, 23, 42, 0.08);
+  border: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+.publication-card.featured {
+  background: #ffffff;
+  border-color: rgba(14, 165, 164, 0.18);
+}
+
+.publication-meta {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+
+.publication-type,
+.publication-year {
+  background: #e0f2f1;
+  color: #0f172a;
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.publication-card.featured .publication-type,
+.publication-card.featured .publication-year {
+  background: #0ea5a4;
+  color: white;
+}
+
+.publication-card h3 {
+  margin: 0 0 0.4rem 0;
+  font-size: 1.2rem;
+}
+
+.publication-publisher {
+  margin: 0 0 1rem 0;
+  color: #475569;
+  font-weight: 600;
+}
+
+.publication-card p {
+  margin: 0 0 1rem 0;
+  line-height: 1.65;
+}
+
+.publication-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: #0ea5a4;
+  font-weight: 700;
+}
+
+.publication-link:hover {
+  color: #0b7285;
+}
+
+@media (min-width: 900px) {
+  .publication-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .publication-card {
+    padding: 1.25rem;
+  }
+}

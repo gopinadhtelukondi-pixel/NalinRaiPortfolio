@@ -1,0 +1,30 @@
+.back-to-top {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  width: 44px;
+  height: 44px;
+  background: #0ea5a4;
+  color: white;
+  border: none;
+  border-radius: 999px;
+  box-shadow: 0 12px 30px rgba(2,6,23,0.25);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transform: translateY(12px);
+  opacity: 0;
+  transition: opacity 220ms ease, transform 220ms ease;
+  z-index: 1500;
+}
+
+.back-to-top.visible {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.back-to-top:hover { background: #0b7285 }
+
+@media (prefers-reduced-motion: reduce) {
+  .back-to-top { transition: none; }
+}

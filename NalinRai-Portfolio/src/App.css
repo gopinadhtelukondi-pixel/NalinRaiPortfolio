@@ -1,0 +1,271 @@
+/* Global app background and typography */
+html, body, #root {
+  min-height: 100%;
+}
+
+/* Color palette and background */
+:root {
+  --bg-gold: #fff7e6; /* very light golden */
+  --accent-1: #b26a00; /* warm gold/dark */
+  --accent-1-dark: #7f4a00; /* darker shiny accent for borders */
+  --accent-2: #f59e0b; /* amber/gold */
+  --accent-3: #06b6d4; /* teal for contrast */
+  --cursor-alt: #ef6c4b; /* alternate cursor color */
+  --muted: #475569;
+  --bg-glow: rgba(255, 214, 153, 0.18);
+  --ff-headings: 'Playfair Display', serif;
+  --ff-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+body {
+  margin: 0;
+  font-family: var(--ff-body);
+  font-weight: 400;
+  color: #0f172a;
+  background: radial-gradient(circle at top center, rgba(255, 241, 209, 0.84), transparent 36%),
+              linear-gradient(180deg, #fff9ed 0%, #f6ede0 100%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  color: inherit;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+section {
+  position: relative;
+  overflow: hidden;
+}
+
+section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(245,158,11,0.12), transparent 16%),
+    radial-gradient(circle at 88% 22%, rgba(6,182,212,0.08), transparent 18%);
+  opacity: 0.65;
+  z-index: 0;
+}
+
+section > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Elements marked for reveal start hidden; ScrollReveal will add classes to animate them into view */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(12px);
+  will-change: opacity, transform;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+/* Subtle entrance animations */
+@keyframes subtleFadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes subtleFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.enter-subtle {
+  opacity: 0;
+  transform: translateY(8px);
+  animation: subtleFadeUp 0.7s ease forwards;
+}
+
+.enter-subtle-up {
+  opacity: 0;
+  transform: translateY(-8px);
+  animation: subtleFadeUp 0.7s ease forwards;
+}
+
+.appear-subtle {
+  opacity: 0;
+  animation: subtleFadeIn 0.7s ease forwards;
+}
+
+/* Gentle hover transitions used across cards and links */
+.card-smooth,
+.link-smooth {
+  transition: transform 200ms ease, box-shadow 200ms ease, color 160ms ease;
+}
+
+.card-smooth:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(2,6,23,0.08);
+  border: 1px solid transparent;
+  /* visible dark shiny border on hover */
+  border-color: var(--accent-1-dark);
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  .enter-subtle, .appear-subtle, .card-smooth { animation: none !important; transition: none !important; transform: none !important; }
+  /* Respect reduced motion: reveal immediately without animation */
+  [data-reveal] { opacity: 1 !important; transform: none !important }
+}
+
+/* Apply gentle transitions to common card selectors for hover polish */
+.media-card,
+.story-card,
+.testimonial-card,
+.publication-card,
+.about-card,
+.contact-details-card,
+.contact-form {
+  transition: transform 200ms ease, box-shadow 220ms ease, border-color 220ms ease;  background: rgba(255,255,255,0.88);
+  border: 1px solid rgba(255,255,255,0.48);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 18px 40px rgba(2,6,23,0.06);}
+
+.media-card:hover,
+.story-card:hover,
+.testimonial-card:hover,
+.publication-card:hover,
+.about-card:hover,
+.contact-details-card:hover,
+.contact-form:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 48px rgba(2,6,23,0.1);
+  border: 1px solid var(--accent-1-dark);
+}
+
+.about-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.about-card::after {
+  content: '';
+  position: absolute;
+  top: -14%;
+  right: -14%;
+  width: 140px;
+  height: 140px;
+  background: radial-gradient(circle, rgba(245,158,11,0.18), transparent 58%);
+  opacity: 0;
+  transition: opacity 280ms ease, transform 280ms ease;
+}
+
+.about-card:hover::after {
+  opacity: 1;
+  transform: translate(-6px, 6px);
+}
+
+/* Button styles and hover polish */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.btn.primary {
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 14px 32px rgba(178, 106, 0, 0.18);
+}
+
+.btn.primary:hover {
+  border: 1px solid var(--accent-1-dark);
+  box-shadow: 0 16px 42px rgba(178, 106, 0, 0.22);
+  transform: translateY(-2px);
+}
+
+.btn:not(.primary):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+}
+
+/* Palette overrides for components to use multi-colors */
+.section-label { color: var(--accent-2); letter-spacing: 0.18em; text-transform: uppercase; font-size: 0.82rem; }
+.btn.primary { background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); color: #fff; border-color: transparent }
+.timeline-year { background: var(--accent-2); color: #fff }
+.timeline-dot { background: var(--accent-1); box-shadow: 0 0 0 3px rgba(178,106,0,0.12) }
+.publication-type, .publication-year { background: var(--accent-3); color: #fff }
+.story-category, .media-category { background: rgba(245,158,11,0.12); color: #924c00 }
+.testimonial-source { color: var(--accent-3) }
+
+/* Footer link hover uses accent-2 */
+.footer-links a:hover { color: var(--accent-2) }
+
+/* Typography system */
+/* Headings and display text use Playfair Display for an elegant, scholarly tone */
+h1, h2, h3, h4, h5, h6,
+.section-title,
+.publication-title,
+.hero-name,
+blockquote, .quote {
+  font-family: var(--ff-headings);
+  color: #071133;
+}
+
+/* Hero name: Playfair, strong weight, slightly increased tracking */
+.hero-name {
+  font-family: var(--ff-headings);
+  font-weight: 700;
+  letter-spacing: 0.6px;
+}
+
+/* Section titles and publication titles: Playfair medium/semibold */
+.section-title,
+.publication-title,
+h2 { font-weight: 600 }
+
+.section-title,
+.publication-title,
+h2 {
+  position: relative;
+  display: inline-block;
+}
+
+.section-title::after,
+.publication-title::after,
+h2::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -0.35rem;
+  width: 58px;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent-2), var(--accent-1));
+  box-shadow: 0 0 18px rgba(246,174,47,0.24);
+  transform: scaleX(0.7);
+  transform-origin: left;
+  transition: transform 280ms ease;
+}
+
+.section-title:hover::after,
+.publication-title:hover::after,
+h2:hover::after { transform: scaleX(1); }
+
+/* Quotes use Playfair italic */
+blockquote, .quote { font-style: italic }
+
+/* Body text and descriptions use Inter for readability */
+body, p, li, .timeline-desc, .publication-desc {
+  font-family: var(--ff-body);
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* Buttons and nav menu use Inter with medium weight */
+.btn, .nav-links a, .nav-brand, .nav-toggle { font-family: var(--ff-body); font-weight: 500 }
+
+/* Footer uses Inter */
+.footer, .footer p, .footer a { font-family: var(--ff-body) }
